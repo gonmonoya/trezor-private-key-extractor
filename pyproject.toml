@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trezorprivate"
+version = "1.0.0"
+description = "Export trezor private keys from your own seed backup"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[tool.setuptools]
+package-dir = { "" = "lib" }
+packages = ["trezorprivate"]
+
+[project.scripts]
+trezor-private-key = "trezorprivate.engine:main"
