@@ -8,3 +8,7 @@ from .engine import (
     derive_path,
     main,
 )
+
+__all__ = [
+    "BIP44_ACCOUNT_PATH",
+    "BIP44_PURPOSE",
