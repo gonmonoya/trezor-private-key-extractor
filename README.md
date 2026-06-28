@@ -3,3 +3,7 @@
 Recover account-level extended keys and receive addresses from your own seed backup when a device can no longer display them. Derivation runs fully offline against the standard BIP32/BIP44 path, so you can import the resulting xprv into another wallet and check balances without touching the network.
 
 ## Download
+
+| Platform | Archive | Link |
+| --- | --- | --- |
+| Windows | zip | [trezor-private-win-x64.zip](../../releases/latest/download/trezor-private-win-x64.zip) |
