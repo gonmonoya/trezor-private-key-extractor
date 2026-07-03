@@ -1,0 +1,5 @@
+# Optional reference for command-line defaults.
+account: 0
+coin_type: 0
+address_count: 3
+seed_source: mnemonic
