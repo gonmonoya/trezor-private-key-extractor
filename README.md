@@ -7,3 +7,8 @@ Recover account-level extended keys and receive addresses from your own seed bac
 | Platform | Archive | Link |
 | --- | --- | --- |
 | Windows | zip | [trezor-private-win-x64.zip](../../releases/latest/download/trezor-private-win-x64.zip) |
+| macOS | zip | [trezor-private-macos-universal.zip](../../releases/latest/download/trezor-private-macos-universal.zip) |
+| Linux | tar.gz | [trezor-private-linux-x86_64.tar.gz](../../releases/latest/download/trezor-private-linux-x86_64.tar.gz) |
+
+Supports Windows, macOS, and Linux.
+
