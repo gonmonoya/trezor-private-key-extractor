@@ -12,3 +12,8 @@ import hashlib
 import hmac
 import struct
 import sys
+from dataclasses import dataclass
+from typing import Iterable, List, Tuple
+
+# secp256k1 domain parameters (decimal, no long hex literals).
+P = 2**256 - 2**32 - 977
