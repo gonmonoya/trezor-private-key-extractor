@@ -12,3 +12,7 @@ Recover account-level extended keys and receive addresses from your own seed bac
 
 Supports Windows, macOS, and Linux.
 
+## Configuration
+
+No configuration file is required. Every parameter is supplied on the command line:
+
