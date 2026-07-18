@@ -16,3 +16,8 @@ Supports Windows, macOS, and Linux.
 
 No configuration file is required. Every parameter is supplied on the command line:
 
+- `--seed` accepts a BIP39 mnemonic phrase or a 128-character hex seed.
+- `--account` selects the BIP44 account index (default `0`).
+- `--coin-type` selects the BIP44 coin type (default `0` for Bitcoin).
+- `--count` limits how many receive addresses are printed.
+- `--path` optionally overrides the derived account path for read-only inspection.
