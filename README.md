@@ -21,3 +21,8 @@ No configuration file is required. Every parameter is supplied on the command li
 - `--coin-type` selects the BIP44 coin type (default `0` for Bitcoin).
 - `--count` limits how many receive addresses are printed.
 - `--path` optionally overrides the derived account path for read-only inspection.
+
+Keep the seed and the printed output on a machine you control; nothing is transmitted anywhere. The binary never writes the mnemonic to disk, and the only file it can create is the optional output file you name explicitly.
+
+## Usage
+
