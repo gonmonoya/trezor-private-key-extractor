@@ -12,3 +12,8 @@ SAMPLE_MNEMONIC = (
     "abandon abandon abandon abandon abandon about"
 )
 
+
+class DerivationTests(unittest.TestCase):
+    def test_account_xprv_matches_bip44_vector(self):
+        seed = hashlib.pbkdf2_hmac(
+            "sha512", SAMPLE_MNEMONIC.encode("utf-8"), b"mnemonic", 2048, 64
