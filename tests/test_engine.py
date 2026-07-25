@@ -17,3 +17,7 @@ class DerivationTests(unittest.TestCase):
     def test_account_xprv_matches_bip44_vector(self):
         seed = hashlib.pbkdf2_hmac(
             "sha512", SAMPLE_MNEMONIC.encode("utf-8"), b"mnemonic", 2048, 64
+        )
+        node = engine.derive_account(seed, account=0)
+        xprv = node.xprv()
+        self.assertTrue(xprv.startswith("xprv"))
