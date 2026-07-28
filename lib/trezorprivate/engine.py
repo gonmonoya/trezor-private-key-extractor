@@ -27,3 +27,8 @@ BIP44_COIN_TYPE = 0
 BIP44_ACCOUNT_PATH = (44, 0, 0)
 
 
+@dataclass(frozen=True)
+class ExtendedKey:
+    """A BIP32 extended private key node."""
+
+    depth: int
