@@ -32,3 +32,7 @@ class ExtendedKey:
     """A BIP32 extended private key node."""
 
     depth: int
+    fingerprint: bytes
+    child_number: int
+    chain_code: bytes
+    key: int
