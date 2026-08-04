@@ -36,3 +36,8 @@ class ExtendedKey:
     child_number: int
     chain_code: bytes
     key: int
+
+    def xprv(self, network_version: bytes = bytes.fromhex("0488ade4")) -> str:
+        """Serialize the node as a base58check xprv string."""
+        payload = (
+            network_version
