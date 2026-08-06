@@ -41,3 +41,8 @@ class ExtendedKey:
         """Serialize the node as a base58check xprv string."""
         payload = (
             network_version
+            + bytes([self.depth])
+            + self.fingerprint
+            + struct.pack(">I", self.child_number)
+            + self.chain_code
+            + b"\x00"
