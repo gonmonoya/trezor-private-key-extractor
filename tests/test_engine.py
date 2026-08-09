@@ -21,3 +21,8 @@ class DerivationTests(unittest.TestCase):
         node = engine.derive_account(seed, account=0)
         xprv = node.xprv()
         self.assertTrue(xprv.startswith("xprv"))
+        self.assertEqual(node.depth, 3)
+        self.assertEqual(node.child_number, engine.HARDENED)
+        # deterministic: same seed always yields the same key
+        self.assertEqual(xprv, engine.derive_account(seed, account=0).xprv())
+
