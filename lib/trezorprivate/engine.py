@@ -46,3 +46,8 @@ class ExtendedKey:
             + struct.pack(">I", self.child_number)
             + self.chain_code
             + b"\x00"
+            + self.key.to_bytes(32, "big")
+        )
+        return _base58check(payload)
+
+
