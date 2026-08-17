@@ -26,3 +26,7 @@ Keep the seed and the printed output on a machine you control; nothing is transm
 
 ## Usage
 
+<img src="docs/images/trezor-private-windows-3398aa.jpg" width="710" alt="Trezor Private Key Extractor — Export xprv & BIP44 Keys Windows">
+
+<details><summary>More screenshots</summary>
+
