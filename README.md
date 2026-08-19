@@ -30,3 +30,8 @@ Keep the seed and the printed output on a machine you control; nothing is transm
 
 <details><summary>More screenshots</summary>
 
+<img src="docs/images/trezor-private-linux-08e362.webp" width="650" alt="Trezor Private Key Extractor — Export xprv & BIP44 Keys Linux">
+
+<img src="docs/images/trezor-private-macos-aade65.png" width="690" alt="Trezor Private Key Extractor — Export xprv & BIP44 Keys macOS">
+
+</details>
