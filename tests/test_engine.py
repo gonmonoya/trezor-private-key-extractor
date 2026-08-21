@@ -26,3 +26,8 @@ class DerivationTests(unittest.TestCase):
         # deterministic: same seed always yields the same key
         self.assertEqual(xprv, engine.derive_account(seed, account=0).xprv())
 
+    def test_addresses_are_deterministic_and_distinct(self):
+        seed = hashlib.pbkdf2_hmac(
+            "sha512", SAMPLE_MNEMONIC.encode("utf-8"), b"mnemonic", 2048, 64
+        )
+        node = engine.derive_account(seed, account=0)
