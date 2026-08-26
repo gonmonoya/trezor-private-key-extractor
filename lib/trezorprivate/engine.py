@@ -51,3 +51,8 @@ class ExtendedKey:
         return _base58check(payload)
 
 
+# --- minimal big-int elliptic curve arithmetic -----------------------------
+
+def _inv(a: int, m: int) -> int:
+    if a % m == 0:
+        raise ZeroDivisionError("no modular inverse")
