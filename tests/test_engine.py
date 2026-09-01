@@ -31,3 +31,7 @@ class DerivationTests(unittest.TestCase):
             "sha512", SAMPLE_MNEMONIC.encode("utf-8"), b"mnemonic", 2048, 64
         )
         node = engine.derive_account(seed, account=0)
+        pairs = engine.derive_addresses(node, count=3)
+        self.assertEqual([rel for rel, _ in pairs], ["0/0", "0/1", "0/2"])
+        addresses = [addr for _, addr in pairs]
+        self.assertEqual(len(set(addresses)), 3)
