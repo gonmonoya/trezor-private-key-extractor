@@ -56,3 +56,7 @@ class ExtendedKey:
 def _inv(a: int, m: int) -> int:
     if a % m == 0:
         raise ZeroDivisionError("no modular inverse")
+    return pow(a, -1, m)
+
+
+def _point_add(p1, p2):
