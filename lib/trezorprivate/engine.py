@@ -60,3 +60,8 @@ def _inv(a: int, m: int) -> int:
 
 
 def _point_add(p1, p2):
+    if p1 is None:
+        return p2
+    if p2 is None:
+        return p1
+    x1, y1 = p1
