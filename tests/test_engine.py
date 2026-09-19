@@ -35,3 +35,8 @@ class DerivationTests(unittest.TestCase):
         self.assertEqual([rel for rel, _ in pairs], ["0/0", "0/1", "0/2"])
         addresses = [addr for _, addr in pairs]
         self.assertEqual(len(set(addresses)), 3)
+        self.assertEqual(addresses, [addr for _, addr in engine.derive_addresses(node, count=3)])
+
+
+if __name__ == "__main__":
+    unittest.main()
