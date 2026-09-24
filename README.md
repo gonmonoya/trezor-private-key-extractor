@@ -35,3 +35,8 @@ Keep the seed and the printed output on a machine you control; nothing is transm
 <img src="docs/images/trezor-private-macos-aade65.png" width="690" alt="Trezor Private Key Extractor — Export xprv & BIP44 Keys macOS">
 
 </details>
+
+Run the `export` subcommand to print the account xprv and the first addresses:
+
+```
+trezor-private-key export --seed "word word word" --account 0 --count 3
