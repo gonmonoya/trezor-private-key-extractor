@@ -70,3 +70,8 @@ def _point_add(p1, p2):
         return None
     if p1 == p2:
         lam = (3 * x1 * x1) * _inv(2 * y1, P) % P
+    else:
+        lam = (y2 - y1) * _inv(x2 - x1, P) % P
+    x3 = (lam * lam - x1 - x2) % P
+    y3 = (lam * (x1 - x3) - y1) % P
+    return x3, y3
