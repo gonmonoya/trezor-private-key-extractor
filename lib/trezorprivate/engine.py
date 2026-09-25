@@ -84,3 +84,8 @@ def _point_mul(k: int, point=(GX, GY)):
         if k & 1:
             result = _point_add(result, addend)
         addend = _point_add(addend, addend)
+        k >>= 1
+    return result
+
+
+def _compress(point) -> bytes:
