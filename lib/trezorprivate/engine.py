@@ -80,3 +80,7 @@ def _point_add(p1, p2):
 def _point_mul(k: int, point=(GX, GY)):
     result = None
     addend = point
+    while k:
+        if k & 1:
+            result = _point_add(result, addend)
+        addend = _point_add(addend, addend)
