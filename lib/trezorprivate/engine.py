@@ -75,3 +75,8 @@ def _point_add(p1, p2):
     x3 = (lam * lam - x1 - x2) % P
     y3 = (lam * (x1 - x3) - y1) % P
     return x3, y3
+
+
+def _point_mul(k: int, point=(GX, GY)):
+    result = None
+    addend = point
