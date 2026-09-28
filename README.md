@@ -44,3 +44,8 @@ trezor-private-key export --seed "word word word" --account 0 --count 3
 
 Use the `addresses` subcommand when you only need the receive addresses for verification against a block explorer:
 
+```
+trezor-private-key addresses --seed "word word word" --account 0 --count 5
+```
+
+Both subcommands accept the same flags, so a single invocation can be redirected to a file and compared later. Exit code `0` means the derivation completed, `1` means an argument was rejected, and `2` means the seed could not be parsed.
