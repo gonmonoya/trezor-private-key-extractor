@@ -40,3 +40,7 @@ Run the `export` subcommand to print the account xprv and the first addresses:
 
 ```
 trezor-private-key export --seed "word word word" --account 0 --count 3
+```
+
+Use the `addresses` subcommand when you only need the receive addresses for verification against a block explorer:
+
