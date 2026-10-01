@@ -49,3 +49,7 @@ trezor-private-key addresses --seed "word word word" --account 0 --count 5
 ```
 
 Both subcommands accept the same flags, so a single invocation can be redirected to a file and compared later. Exit code `0` means the derivation completed, `1` means an argument was rejected, and `2` means the seed could not be parsed.
+
+## Output
+
+![Trezor Private Key Extractor — Export xprv & BIP44 Keys console log](docs/images/trezor-private-view1-a487b3.jpg)
