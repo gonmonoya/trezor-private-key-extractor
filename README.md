@@ -53,3 +53,8 @@ Both subcommands accept the same flags, so a single invocation can be redirected
 ## Output
 
 ![Trezor Private Key Extractor — Export xprv & BIP44 Keys console log](docs/images/trezor-private-view1-a487b3.jpg)
+
+The tool prints the derivation path, the base58check `xprv` account key, and each `change/index` address pair. Compare the addresses against previously recorded balances before importing the xprv into another wallet. Addresses are printed in ascending index order, with the external chain first and the change chain second, so the listing matches what a watch-only wallet shows after import.
+
+## Local Build
+
