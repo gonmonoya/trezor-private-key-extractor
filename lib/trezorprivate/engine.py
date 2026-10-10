@@ -89,3 +89,8 @@ def _point_mul(k: int, point=(GX, GY)):
 
 
 def _compress(point) -> bytes:
+    x, y = point
+    prefix = b"\x02" if y % 2 == 0 else b"\x03"
+    return prefix + x.to_bytes(32, "big")
+
+
