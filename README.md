@@ -58,3 +58,8 @@ The tool prints the derivation path, the base58check `xprv` account key, and eac
 
 ## Local Build
 
+```
+pyproject.toml
+lib/trezorprivate/engine.py
+bin/trezor-private-key.py
+tests/test_engine.py
