@@ -63,3 +63,7 @@ pyproject.toml
 lib/trezorprivate/engine.py
 bin/trezor-private-key.py
 tests/test_engine.py
+```
+
+Run the suite and a syntax check with the standard library only:
+
