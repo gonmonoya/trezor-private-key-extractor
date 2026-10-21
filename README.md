@@ -67,3 +67,8 @@ tests/test_engine.py
 
 Run the suite and a syntax check with the standard library only:
 
+```
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
