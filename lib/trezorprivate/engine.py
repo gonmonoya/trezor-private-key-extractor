@@ -94,3 +94,8 @@ def _compress(point) -> bytes:
     return prefix + x.to_bytes(32, "big")
 
 
+# --- base58check -----------------------------------------------------------
+
+_B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
