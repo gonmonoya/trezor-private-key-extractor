@@ -99,3 +99,8 @@ def _compress(point) -> bytes:
 _B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 
 
+def _b58encode(data: bytes) -> str:
+    num = int.from_bytes(data, "big")
+    out = ""
+    while num > 0:
+        num, rem = divmod(num, 58)
