@@ -72,3 +72,7 @@ python3 -m unittest discover -s tests -v
 python3 -m compileall -q .
 ```
 
+The build has no third-party dependencies. The entry point in `bin/trezor-private-key.py` adds `lib` to `sys.path`, so the same tree can be executed directly from a checkout on any platform with Python 3.8 or newer.
+
+## Limitations
+
