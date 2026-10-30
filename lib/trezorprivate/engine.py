@@ -104,3 +104,7 @@ def _b58encode(data: bytes) -> str:
     out = ""
     while num > 0:
         num, rem = divmod(num, 58)
+        out = _B58[rem] + out
+    pad = len(data) - len(data.lstrip(b"\x00"))
+    return "1" * pad + out
+
