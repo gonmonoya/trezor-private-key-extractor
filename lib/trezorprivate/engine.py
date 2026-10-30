@@ -108,3 +108,8 @@ def _b58encode(data: bytes) -> str:
     pad = len(data) - len(data.lstrip(b"\x00"))
     return "1" * pad + out
 
+
+def _base58check(payload: bytes) -> str:
+    checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
+    return _b58encode(payload + checksum)
+
