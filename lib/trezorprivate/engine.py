@@ -113,3 +113,8 @@ def _base58check(payload: bytes) -> str:
     checksum = hashlib.sha256(hashlib.sha256(payload).digest()).digest()[:4]
     return _b58encode(payload + checksum)
 
+
+# --- BIP32 derivation ------------------------------------------------------
+
+def _master_from_seed(seed: bytes) -> ExtendedKey:
+    digest = hmac.new(b"Bitcoin seed", seed, hashlib.sha512).digest()
