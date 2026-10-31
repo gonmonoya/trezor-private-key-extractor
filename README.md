@@ -76,3 +76,8 @@ The build has no third-party dependencies. The entry point in `bin/trezor-privat
 
 ## Limitations
 
+- Only standard BIP44 account paths are reconstructed; custom derivation paths are not supported.
+- Addresses are legacy P2PKH only; SegWit and Taproot outputs are not generated.
+- The mnemonic is not validated against a wordlist, so a typo produces a different seed silently.
+- Passphrase-protected seeds are not supported; the derivation assumes an empty passphrase.
+- This is an offline recovery aid, not a secure hardware device; protect the seed and the printed keys.
