@@ -123,3 +123,8 @@ def _master_from_seed(seed: bytes) -> ExtendedKey:
         raise ValueError("invalid master key from seed")
     return ExtendedKey(0, b"\x00\x00\x00\x00", 0, digest[32:], key)
 
+
+def _child(parent: ExtendedKey, index: int) -> ExtendedKey:
+    if index >= HARDENED:
+        data = b"\x00" + parent.key.to_bytes(32, "big") + struct.pack(">I", index)
+    else:
