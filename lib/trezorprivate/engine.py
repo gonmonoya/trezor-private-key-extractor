@@ -118,3 +118,8 @@ def _base58check(payload: bytes) -> str:
 
 def _master_from_seed(seed: bytes) -> ExtendedKey:
     digest = hmac.new(b"Bitcoin seed", seed, hashlib.sha512).digest()
+    key = int.from_bytes(digest[:32], "big")
+    if key == 0 or key >= N:
+        raise ValueError("invalid master key from seed")
+    return ExtendedKey(0, b"\x00\x00\x00\x00", 0, digest[32:], key)
+
