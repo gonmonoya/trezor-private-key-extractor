@@ -128,3 +128,7 @@ def _child(parent: ExtendedKey, index: int) -> ExtendedKey:
     if index >= HARDENED:
         data = b"\x00" + parent.key.to_bytes(32, "big") + struct.pack(">I", index)
     else:
+        data = _compress(_point_mul(parent.key)) + struct.pack(">I", index)
+    digest = hmac.new(parent.chain_code, data, hashlib.sha512).digest()
+    tweak = int.from_bytes(digest[:32], "big")
+    child_key = (tweak + parent.key) % N
