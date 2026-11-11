@@ -132,3 +132,8 @@ def _child(parent: ExtendedKey, index: int) -> ExtendedKey:
     digest = hmac.new(parent.chain_code, data, hashlib.sha512).digest()
     tweak = int.from_bytes(digest[:32], "big")
     child_key = (tweak + parent.key) % N
+    if tweak >= N or child_key == 0:
+        raise ValueError("invalid child key at index %d" % index)
+    parent_pub = _compress(_point_mul(parent.key))
+    fingerprint = hashlib.new("ripemd160", hashlib.sha256(parent_pub).digest()).digest()[:4]
+    return ExtendedKey(parent.depth + 1, fingerprint, index, digest[32:], child_key)
