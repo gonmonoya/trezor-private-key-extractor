@@ -137,3 +137,8 @@ def _child(parent: ExtendedKey, index: int) -> ExtendedKey:
     parent_pub = _compress(_point_mul(parent.key))
     fingerprint = hashlib.new("ripemd160", hashlib.sha256(parent_pub).digest()).digest()[:4]
     return ExtendedKey(parent.depth + 1, fingerprint, index, digest[32:], child_key)
+
+
+def derive_path(seed: bytes, path: Iterable[int]) -> ExtendedKey:
+    """Derive a node from a 64-byte BIP39 seed along a path of indices."""
+    node = _master_from_seed(seed)
