@@ -142,3 +142,8 @@ def _child(parent: ExtendedKey, index: int) -> ExtendedKey:
 def derive_path(seed: bytes, path: Iterable[int]) -> ExtendedKey:
     """Derive a node from a 64-byte BIP39 seed along a path of indices."""
     node = _master_from_seed(seed)
+    for index in path:
+        node = _child(node, index)
+    return node
+
+
