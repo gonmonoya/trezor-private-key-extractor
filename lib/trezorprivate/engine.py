@@ -147,3 +147,8 @@ def derive_path(seed: bytes, path: Iterable[int]) -> ExtendedKey:
     return node
 
 
+def derive_account(seed: bytes, account: int = 0, coin_type: int = BIP44_COIN_TYPE) -> ExtendedKey:
+    """Derive the BIP44 account xprv node for the given coin and account."""
+    path = (
+        BIP44_PURPOSE | HARDENED,
+        coin_type | HARDENED,
