@@ -152,3 +152,7 @@ def derive_account(seed: bytes, account: int = 0, coin_type: int = BIP44_COIN_TY
     path = (
         BIP44_PURPOSE | HARDENED,
         coin_type | HARDENED,
+        account | HARDENED,
+    )
+    return derive_path(seed, path)
+
