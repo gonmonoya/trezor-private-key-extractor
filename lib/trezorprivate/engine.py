@@ -156,3 +156,8 @@ def derive_account(seed: bytes, account: int = 0, coin_type: int = BIP44_COIN_TY
     )
     return derive_path(seed, path)
 
+
+def _hash160(data: bytes) -> bytes:
+    return hashlib.new("ripemd160", hashlib.sha256(data).digest()).digest()
+
+
