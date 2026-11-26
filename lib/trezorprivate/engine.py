@@ -161,3 +161,8 @@ def _hash160(data: bytes) -> bytes:
     return hashlib.new("ripemd160", hashlib.sha256(data).digest()).digest()
 
 
+def _p2pkh_address(pubkey: bytes, version: int = 0) -> str:
+    payload = bytes([version]) + _hash160(pubkey)
+    return _base58check(payload)
+
+
