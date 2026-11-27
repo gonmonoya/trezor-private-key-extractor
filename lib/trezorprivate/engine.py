@@ -166,3 +166,8 @@ def _p2pkh_address(pubkey: bytes, version: int = 0) -> str:
     return _base58check(payload)
 
 
+def derive_addresses(account_node: ExtendedKey, count: int = 3, change: int = 0) -> List[Tuple[str, str]]:
+    """Return (path, address) pairs for the first `count` external addresses."""
+    branch = _child(account_node, change)
+    results: List[Tuple[str, str]] = []
+    for idx in range(count):
