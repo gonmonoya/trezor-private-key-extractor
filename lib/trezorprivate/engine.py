@@ -171,3 +171,8 @@ def derive_addresses(account_node: ExtendedKey, count: int = 3, change: int = 0)
     branch = _child(account_node, change)
     results: List[Tuple[str, str]] = []
     for idx in range(count):
+        leaf = _child(branch, idx)
+        pub = _compress(_point_mul(leaf.key))
+        address = _p2pkh_address(pub)
+        results.append(("%d/%d" % (change, idx), address))
+    return results
