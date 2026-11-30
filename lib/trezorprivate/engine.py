@@ -180,3 +180,8 @@ def derive_addresses(account_node: ExtendedKey, count: int = 3, change: int = 0)
 
 def _parse_seed(value: str) -> bytes:
     cleaned = value.strip()
+    if len(cleaned) == 128:
+        try:
+            return bytes.fromhex(cleaned)
+        except ValueError:
+            pass
