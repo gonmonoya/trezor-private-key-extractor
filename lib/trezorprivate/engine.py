@@ -176,3 +176,7 @@ def derive_addresses(account_node: ExtendedKey, count: int = 3, change: int = 0)
         address = _p2pkh_address(pub)
         results.append(("%d/%d" % (change, idx), address))
     return results
+
+
+def _parse_seed(value: str) -> bytes:
+    cleaned = value.strip()
