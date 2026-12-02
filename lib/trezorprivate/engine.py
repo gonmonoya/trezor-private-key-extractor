@@ -190,3 +190,8 @@ def _parse_seed(value: str) -> bytes:
 
 def _cmd_export(args: argparse.Namespace) -> int:
     seed = _parse_seed(args.seed)
+    account_node = derive_account(seed, account=args.account, coin_type=args.coin_type)
+    print("account_path: m/44'/%d'/%d'" % (args.coin_type, args.account))
+    print("xprv: %s" % account_node.xprv())
+    for rel, address in derive_addresses(account_node, count=args.count):
+        print("address %s: %s" % (rel, address))
