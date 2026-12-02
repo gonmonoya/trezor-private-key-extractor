@@ -185,3 +185,8 @@ def _parse_seed(value: str) -> bytes:
             return bytes.fromhex(cleaned)
         except ValueError:
             pass
+    return hashlib.pbkdf2_hmac("sha512", cleaned.encode("utf-8"), b"mnemonic", 2048, 64)
+
+
+def _cmd_export(args: argparse.Namespace) -> int:
+    seed = _parse_seed(args.seed)
