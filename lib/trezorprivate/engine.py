@@ -195,3 +195,8 @@ def _cmd_export(args: argparse.Namespace) -> int:
     print("xprv: %s" % account_node.xprv())
     for rel, address in derive_addresses(account_node, count=args.count):
         print("address %s: %s" % (rel, address))
+    return 0
+
+
+def _cmd_addresses(args: argparse.Namespace) -> int:
+    seed = _parse_seed(args.seed)
