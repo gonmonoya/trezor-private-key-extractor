@@ -200,3 +200,7 @@ def _cmd_export(args: argparse.Namespace) -> int:
 
 def _cmd_addresses(args: argparse.Namespace) -> int:
     seed = _parse_seed(args.seed)
+    account_node = derive_account(seed, account=args.account, coin_type=args.coin_type)
+    for rel, address in derive_addresses(account_node, count=args.count):
+        print("%s %s" % (rel, address))
+    return 0
