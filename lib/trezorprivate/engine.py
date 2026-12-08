@@ -204,3 +204,8 @@ def _cmd_addresses(args: argparse.Namespace) -> int:
     for rel, address in derive_addresses(account_node, count=args.count):
         print("%s %s" % (rel, address))
     return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="trezor-private-key",
