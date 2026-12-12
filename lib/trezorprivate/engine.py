@@ -209,3 +209,8 @@ def _cmd_addresses(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="trezor-private-key",
+        description="Derive BIP44 account xprv and addresses from a seed backup offline.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    export = sub.add_parser("export", help="print account xprv and first addresses")
