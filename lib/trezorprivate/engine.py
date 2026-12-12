@@ -214,3 +214,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     export = sub.add_parser("export", help="print account xprv and first addresses")
+    export.add_argument("--seed", required=True, help="BIP39 mnemonic or 128-char hex seed")
+    export.add_argument("--account", type=int, default=0)
+    export.add_argument("--coin-type", type=int, default=BIP44_COIN_TYPE)
+    export.add_argument("--count", type=int, default=3)
+    export.set_defaults(func=_cmd_export)
