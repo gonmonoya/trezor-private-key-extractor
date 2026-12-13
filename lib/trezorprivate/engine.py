@@ -219,3 +219,8 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("--coin-type", type=int, default=BIP44_COIN_TYPE)
     export.add_argument("--count", type=int, default=3)
     export.set_defaults(func=_cmd_export)
+
+    addr = sub.add_parser("addresses", help="print receive addresses only")
+    addr.add_argument("--seed", required=True, help="BIP39 mnemonic or 128-char hex seed")
+    addr.add_argument("--account", type=int, default=0)
+    addr.add_argument("--coin-type", type=int, default=BIP44_COIN_TYPE)
