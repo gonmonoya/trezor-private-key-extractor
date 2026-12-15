@@ -228,3 +228,8 @@ def build_parser() -> argparse.ArgumentParser:
     addr.set_defaults(func=_cmd_addresses)
 
     return parser
+
+
+def main(argv: List[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
